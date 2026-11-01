@@ -9,15 +9,16 @@
 <link rel="apple-touch-icon" href="./img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
   /* Travel AI Pro palette, from src/theme.ts. */
   :root {
+    --ink25: #B9BEC4;
     --ink: #212529; --ink70: #3c4348; --ink55: #676D74; --ink12: #DCDFE2;
     --surface: #F5F6F7; --sunken: #EDEFF1; --white: #FFFFFF;
     --night: #101215; --nightCard: #191C20;
-    --rose: #C0304A; --teal: #0B7A6B; --sky: #1D4FD8; --amber: #A65B00; --star: #F2A73B;
-    --display: "Plus Jakarta Sans", "Instrument Sans", system-ui, sans-serif;
+    --teal: #0B7A6B; --tealLight: #45C9B5; --amber: #A65B00; --amberLight: #E39A3C; --star: #F2A73B; --red: #C7413B;
+    --display: "Instrument Sans", system-ui, -apple-system, sans-serif;
     --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
     --r-lg: 28px; --r-md: 20px; --pill: 999px;
   }
@@ -27,8 +28,9 @@
   img { display: block; max-width: 100%; }
   a { color: inherit; }
   .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; margin: 0; }
-  .eyebrow { font: 700 13px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); margin: 0 0 14px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; font-stretch: 88%; letter-spacing: -0.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--body); color: var(--ink); background: var(--white); padding: 8px 13px; border-radius: var(--pill); box-shadow: 0 1px 0 rgba(16,18,21,.06), 0 4px 14px rgba(16,18,21,.06); margin: 0 0 18px; }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: var(--pill); font: 700 16px/1 var(--body); text-decoration: none; border: 0; cursor: pointer; transition: transform .15s ease; }
@@ -37,18 +39,22 @@
   .btn-dark { background: var(--ink); color: var(--white); }
   .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink12); }
   .btn img { width: 26px; height: 26px; border-radius: 7px; }
+  .btn-glass { background: rgba(255,255,255,.14); color: var(--white); border: 1.5px solid rgba(255,255,255,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .closing .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .closing .web-note { margin: 18px auto 0; max-width: 34ch; font-size: 15px; opacity: .85; }
 
   /* Nav: a floating white bar, as on the reference */
   nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 50; }
   nav .bar { width: min(1120px, 100% - 32px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 10px 0 16px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: var(--pill); box-shadow: 0 6px 24px rgba(16,18,21,.12); }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1 var(--display); letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 19px/1 var(--display); letter-spacing: -0.03em; }
   .brand img { width: 32px; height: 32px; border-radius: 9px; }
   .navlinks { display: flex; gap: 4px; align-items: center; }
   .navlinks a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 12px; border-radius: var(--pill); }
   .navlinks a:hover { background: var(--sunken); }
   .navlinks .sep { color: var(--ink12); }
-  .navlinks .cta { background: var(--rose); color: var(--white); padding: 11px 18px; margin-left: 6px; }
-  .navlinks .cta:hover { background: #a82840; }
+  .navlinks .cta { background: var(--ink); color: var(--white); padding: 11px 18px; margin-left: 6px; }
+  .navlinks .cta:hover { background: #000; }
+  .navlinks .web { border: 1.5px solid var(--ink12); margin-left: 6px; }
 
   .phone { width: min(300px, 74vw); aspect-ratio: 1320 / 2868; border-radius: 46px; padding: 10px; background: #0b0d10; box-shadow: 0 30px 70px rgba(16,18,21,.35), inset 0 0 0 2px #2a2e33; position: relative; }
   .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 37px; }
@@ -65,8 +71,8 @@
   .world { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
   .world.photo { background: var(--night) url(./img/taiwan.jpg) center/cover; opacity: 1; }
   .world.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,18,21,.6), rgba(16,18,21,.25) 55%, rgba(16,18,21,.45)); }
-  .world.c-prepare { background: #FBEFE9; }      /* warm, from rose */
-  .world.c-explore { background: var(--ink); }
+  .world.c-prepare { background: radial-gradient(60% 50% at 80% 20%, rgba(69,201,181,.22), transparent 70%), radial-gradient(50% 45% at 15% 85%, rgba(227,154,60,.18), transparent 70%), var(--surface); }
+  .world.c-explore { background: radial-gradient(55% 45% at 20% 25%, rgba(69,201,181,.16), transparent 70%), var(--night); }
   .world.c-remember { background: var(--white); }
   .story[data-step="1"] .c-prepare, .story[data-step="2"] .c-prepare,
   .story[data-step="3"] .c-explore, .story[data-step="4"] .c-explore,
@@ -74,9 +80,9 @@
 
   .herocopy { position: absolute; left: 0; right: 0; top: 0; padding: 128px 16px 0; text-align: center; color: var(--white); z-index: 3;
     transform: translateY(calc(var(--p0, 0) * -160px)); opacity: calc(1 - var(--p0, 0) * 1.6); }
-  .herocopy h1 { font-size: clamp(40px, 6.6vw, 74px); max-width: 13ch; margin: 0 auto; }
+  .herocopy h1 { font-size: clamp(44px, 7.4vw, 88px); max-width: 12ch; margin: 0 auto; }
   .herocopy .lead { font-size: clamp(16px, 2vw, 20px); max-width: 34rem; margin: 16px auto 24px; color: rgba(255,255,255,.9); }
-  .herocopy .ctas { display: flex; justify-content: center; }
+  .herocopy .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .herocopy .note { margin: 14px 0 0; font-size: 14px; color: rgba(255,255,255,.82); }
   .story:not([data-step="0"]) .herocopy { pointer-events: none; }
 
@@ -92,7 +98,7 @@
   /* Cards that slide out of the phone */
   .pop { position: absolute; top: 58%; display: flex; flex-direction: column; gap: 2px; min-width: 210px; padding: 14px 16px; background: var(--white); color: var(--ink);
     border-radius: 18px; box-shadow: 0 18px 40px rgba(16,18,21,.22); font-size: 14px; opacity: 0; transform: translateX(0) scale(.85); transition: opacity .45s ease, transform .7s cubic-bezier(.22,1.3,.36,1); z-index: 5; }
-  .pop b { font: 800 16px/1.2 var(--display); }
+  .pop b { font: 700 16px/1.2 var(--display); letter-spacing: -.01em; }
   .pop span { color: var(--ink55); }
   .pop.left { right: 62%; } .pop.right { left: 62%; }
   .story[data-step="1"] .p1, .story[data-step="2"] .p2, .story[data-step="3"] .p3, .story[data-step="4"] .p4, .story[data-step="5"] .p5 { opacity: 1; }
@@ -109,7 +115,8 @@
   .story[data-step="1"] .t1, .story[data-step="2"] .t2, .story[data-step="3"] .t3, .story[data-step="4"] .t4, .story[data-step="5"] .t5 { opacity: 1; transform: translateY(-50%); }
   .t3 h2, .t4 h2 { color: var(--white); }
   .t3 p:not(.eyebrow), .t4 p:not(.eyebrow) { color: #AEB4BC; }
-  .t3 .eyebrow, .t4 .eyebrow { color: var(--star); }
+  .t3 .eyebrow, .t4 .eyebrow { background: var(--nightCard); color: var(--white); box-shadow: inset 0 0 0 1px #2a2e33; }
+  .t3 .eyebrow::before, .t4 .eyebrow::before { background: var(--amberLight); }
 
   /* The last step: the phone steps back and the trip's photos float around it */
   .floaters { position: absolute; left: 50%; top: 50%; z-index: 2; }
@@ -119,12 +126,12 @@
   .story[data-step="6"] .rig { --rs: .78 !important; }
 
   /* Chapter bar at the bottom, the current one lit */
-  .chapters { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; gap: 6px; padding: 6px; border-radius: var(--pill); background: rgba(255,255,255,.9); box-shadow: 0 6px 20px rgba(16,18,21,.14); opacity: 0; transition: opacity .4s; }
+  .chapters { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; gap: 4px; padding: 6px; border-radius: var(--pill); background: var(--ink); box-shadow: 0 14px 34px rgba(16,18,21,.3); opacity: 0; transition: opacity .4s; }
   .story:not([data-step="0"]) .chapters { opacity: 1; }
-  .chapters span { font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 9px 14px; border-radius: var(--pill); color: var(--ink55); transition: background .3s, color .3s; }
-  .story[data-step="1"] .k1, .story[data-step="2"] .k1 { background: var(--rose); color: var(--white); }
-  .story[data-step="3"] .k2, .story[data-step="4"] .k2 { background: var(--ink); color: var(--white); }
-  .story[data-step="5"] .k3, .story[data-step="6"] .k3 { background: var(--teal); color: var(--white); }
+  .chapters span { font: 600 14px/1 var(--body); padding: 12px 20px; border-radius: var(--pill); color: rgba(255,255,255,.62); transition: background .3s, color .3s; }
+  .story[data-step="1"] .k1, .story[data-step="2"] .k1,
+  .story[data-step="3"] .k2, .story[data-step="4"] .k2,
+  .story[data-step="5"] .k3, .story[data-step="6"] .k3 { background: var(--white); color: var(--ink); }
 
   @media (max-width: 860px) {
     .rig { width: min(230px, 56vw); top: 44%; }
@@ -133,7 +140,7 @@
     .story[data-step="1"] .t1, .story[data-step="2"] .t2, .story[data-step="3"] .t3, .story[data-step="4"] .t4, .story[data-step="5"] .t5 { transform: none !important; }
     .step h2 { font-size: 24px; color: var(--ink) !important; }
     .step p:not(.eyebrow) { font-size: 15px; margin-top: 6px; color: var(--ink70) !important; }
-    .step .eyebrow { color: var(--rose) !important; margin-bottom: 8px; }
+    .step .eyebrow { margin-bottom: 10px; }
     .pop { display: none; }
     .floaters img { width: 110px; left: -55px; top: -69px; }
     .story[data-step="6"] .floaters img { transform: translate(calc(var(--x) * .45), calc(var(--y) * .62)) rotate(var(--r)); }
@@ -148,7 +155,7 @@
   .strip .track { display: flex; gap: 18px; width: max-content; animation: drift 60s linear infinite; }
   .strip figure { margin: 0; width: 300px; aspect-ratio: 4/3; border-radius: var(--r-md); overflow: hidden; position: relative; flex: none; }
   .strip img { width: 100%; height: 100%; object-fit: cover; }
-  .strip figcaption { position: absolute; left: 14px; bottom: 12px; color: var(--white); font: 800 18px/1 var(--display); text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  .strip figcaption { position: absolute; left: 12px; bottom: 12px; color: var(--ink); background: rgba(255,255,255,.92); padding: 7px 12px; border-radius: var(--pill); font: 600 14px/1 var(--body); }
   @keyframes drift { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .strip .track { animation: none; } }
 
@@ -166,12 +173,12 @@
   .card.wide { grid-column: span 2; }
   .card.tall { grid-row: span 2; }
   .card.ink { background: var(--ink); color: var(--white); }
-  .card.rose { background: var(--rose); color: var(--white); }
+  .card.taiwan { background: linear-gradient(180deg, rgba(16,18,21,0) 30%, rgba(16,18,21,.75)), url(./img/taiwan.jpg) center/cover; color: var(--white); }
   .card.teal { background: var(--teal); color: var(--white); }
   .card.white { background: var(--white); }
   .card.photo { padding: 0; }
   .card.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .card .big { font: 800 64px/1 var(--display); letter-spacing: -0.03em; }
+  .card .big { font: 700 72px/1 var(--display); font-stretch: 80%; letter-spacing: -0.04em; }
   .card .chip { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,.16); color: inherit; padding: 8px 14px; border-radius: var(--pill); font-weight: 700; font-size: 14px; }
   .card.white .chip { background: var(--sunken); }
   .flags { font-size: 30px; letter-spacing: 4px; line-height: 1.3; }
@@ -183,9 +190,9 @@
 
   /* Closing CTA over a full-bleed photo */
   .closing { position: relative; text-align: center; color: var(--white); padding: 150px 0 170px; background: var(--night) url(./img/newzealand.jpg) center/cover; }
-  .closing::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(245,246,247,1) 0%, rgba(16,18,21,.25) 30%, rgba(16,18,21,.65) 100%); }
+  .closing::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(245,246,247,1) 0%, rgba(16,18,21,.5) 24%, rgba(16,18,21,.55) 60%, rgba(16,18,21,.78) 100%); }
   .closing > * { position: relative; }
-  .closing h2 { font-size: clamp(32px, 4.6vw, 52px); max-width: 18ch; margin: 0 auto 26px; }
+  .closing h2 { font-size: clamp(34px, 5vw, 60px); max-width: 16ch; margin: 0 auto 34px; }
 
   /* Footer */
   footer { background: var(--night); color: #AEB4BC; padding: 64px 0 36px; font-size: 15px; }
@@ -212,6 +219,88 @@
     .banner img:nth-child(3) { display: none; }
     .strip figure { width: 230px; }
   }
+
+  /* ---------- Near you: the app's photo pins on a quiet map ---------- */
+  .near-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .near-copy h2, .reelcard h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  .near-copy > p:not(.eyebrow) { color: var(--ink55); font-size: 18px; margin: 16px 0 0; max-width: 34rem; }
+  .legend { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; font-size: 15px; font-weight: 500; }
+  .legend li { display: flex; align-items: center; gap: 12px; }
+  .legend i { width: 22px; height: 22px; border-radius: 50%; border: 4px solid var(--c); background: var(--white); box-shadow: 0 2px 6px rgba(16,18,21,.12); }
+  .mapcard { position: relative; aspect-ratio: 6 / 5; border-radius: 32px; overflow: hidden; background: #ECEEEA; box-shadow: 0 30px 70px rgba(16,18,21,.14), inset 0 0 0 1px rgba(16,18,21,.06); }
+  .mapcard svg.mapbg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mapcard .tag { position: absolute; top: 18px; left: 18px; z-index: 3; font: 600 12px/1 var(--body); color: var(--ink55); background: rgba(255,255,255,.9); padding: 7px 11px; border-radius: var(--pill); }
+  .pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -100%); z-index: 2; display: flex; flex-direction: column; align-items: center; animation: drop .7s cubic-bezier(.22,1.4,.36,1) both; animation-delay: var(--d, 0s); }
+  .pin .head { width: 64px; height: 64px; border-radius: 50%; padding: 4px; background: var(--c); box-shadow: 0 10px 22px rgba(16,18,21,.25); position: relative; }
+  .pin .head img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); }
+  .pin .head::after { content: ""; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 8px solid transparent; border-top: 10px solid var(--c); border-bottom: 0; }
+  .pin .label { margin-top: 12px; font: 600 12px/1 var(--body); background: var(--white); padding: 6px 10px; border-radius: var(--pill); box-shadow: 0 4px 12px rgba(16,18,21,.12); white-space: nowrap; }
+  .pin.sel .head { width: 84px; height: 84px; }
+  .you { position: absolute; left: var(--x); top: var(--y); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #1D6FF2; border: 3px solid var(--white); box-shadow: 0 0 0 8px rgba(29,111,242,.18); z-index: 1; }
+  .placecard { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--white); border-radius: 22px; box-shadow: 0 14px 34px rgba(16,18,21,.18); }
+  .placecard img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; flex: none; }
+  .placecard div { min-width: 0; flex: 1; }
+  .placecard b { display: block; font: 700 17px/1.2 var(--display); letter-spacing: -.01em; }
+  .placecard span { color: var(--ink55); font-size: 14px; }
+  .placecard .add { flex: none; background: var(--ink); color: var(--white); font: 600 14px/1 var(--body); padding: 12px 16px; border-radius: var(--pill); }
+  @keyframes drop { from { opacity: 0; transform: translate(-50%, -140%); } to { opacity: 1; transform: translate(-50%, -100%); } }
+
+  /* ---------- Reel to route: the dark card from Routes ---------- */
+  .reelcard { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: center; padding: clamp(28px, 5vw, 64px); border-radius: 36px; color: var(--white);
+    background: radial-gradient(50% 70% at 100% 0%, rgba(69,201,181,.22), transparent 70%), radial-gradient(40% 60% at 0% 100%, rgba(227,154,60,.16), transparent 70%), var(--ink); }
+  .reelcard .eyebrow { background: var(--nightCard); color: var(--white); box-shadow: inset 0 0 0 1px #2f343a; }
+  .reelcard .eyebrow::before { background: var(--amberLight); }
+  .reelcard > div > p:not(.eyebrow) { color: #B9BEC4; font-size: 18px; margin: 16px 0 0; max-width: 32rem; }
+  .reelcard .free { display: inline-block; margin-top: 22px; font-weight: 600; color: var(--tealLight); }
+  .reelviz { display: flex; align-items: center; gap: 18px; justify-content: center; }
+  .reelframe { position: relative; width: 150px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; box-shadow: 0 20px 40px rgba(0,0,0,.4); transform: rotate(-4deg); }
+  .reelframe img { width: 100%; height: 100%; object-fit: cover; }
+  .reelframe span { position: absolute; left: 10px; right: 10px; bottom: 16px; text-align: center; font: 700 15px/1.15 var(--display); text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .reelframe::before { content: ""; position: absolute; top: 10px; left: 10px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.85); clip-path: polygon(38% 28%, 38% 72%, 74% 50%); }
+  .arrow { color: var(--tealLight); font-size: 26px; flex: none; }
+  .stops { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+  .stops li { display: flex; align-items: center; gap: 10px; background: var(--white); color: var(--ink); padding: 10px 14px 10px 10px; border-radius: 16px; font: 600 14px/1.2 var(--body); }
+  .stops li b { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-size: 13px; flex: none; }
+
+  /* ---------- Closing: a boarding pass with two gates ---------- */
+  .pass { display: flex; max-width: 760px; margin: 0 auto; text-align: left; color: var(--ink); filter: drop-shadow(0 30px 60px rgba(0,0,0,.35)); }
+  .pass-main, .pass-stub { background: var(--white); padding: 28px; }
+  .pass-main { flex: 1; min-width: 0; border-radius: 28px 0 0 28px; -webkit-mask: radial-gradient(circle at 100% 0, transparent 14px, #000 15px) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 14px, #000 15px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 100% 0, transparent 14px, #000 15px) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent 14px, #000 15px) bottom / 100% 51% no-repeat; }
+  .pass-stub { width: 200px; flex: none; border-radius: 0 28px 28px 0; border-left: 2px dashed var(--ink12); display: flex; flex-direction: column; gap: 4px;
+    -webkit-mask: radial-gradient(circle at 0 0, transparent 14px, #000 15px) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 14px, #000 15px) bottom / 100% 51% no-repeat; mask: radial-gradient(circle at 0 0, transparent 14px, #000 15px) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 14px, #000 15px) bottom / 100% 51% no-repeat; }
+  .pass small { font: 600 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink55); }
+  .route { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .route b { display: block; font: 700 clamp(28px, 4.4vw, 42px)/1 var(--display); font-stretch: 80%; letter-spacing: -.03em; margin-top: 6px; }
+  .route .flight { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--ink25, #B9BEC4) 0 6px, transparent 6px 12px); position: relative; }
+  .route .flight::after { content: "✈"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-size: 22px; background: var(--white); padding: 0 6px; }
+  .gates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .gate { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 20px; background: var(--sunken); text-decoration: none; transition: transform .15s ease; }
+  .gate:hover { transform: translateY(-2px); }
+  .gate b { font: 700 20px/1.1 var(--display); letter-spacing: -.02em; }
+  .gate span { font-size: 14px; color: var(--ink55); font-weight: 500; }
+  .gate.now { background: var(--ink); color: var(--white); }
+  .gate.now small { color: rgba(255,255,255,.6); }
+  .gate.now span { color: var(--tealLight); font-weight: 600; }
+  .pass-stub b { font: 700 18px/1.2 var(--display); margin-bottom: 10px; }
+  .barcode { margin-top: auto; height: 46px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 13px); border-radius: 4px; }
+
+  @media (max-width: 860px) {
+    .near-grid { grid-template-columns: 1fr; gap: 32px; }
+    .reelcard { grid-template-columns: 1fr; }
+    .pin .head { width: 52px; height: 52px; } .pin.sel .head { width: 66px; height: 66px; }
+    .pin .label { display: none; }
+    .mapcard { aspect-ratio: 4 / 5; }
+  }
+  @media (max-width: 600px) {
+    .pass { flex-direction: column; }
+    .pass-main, .pass-stub { -webkit-mask: none; mask: none; }
+    .pass-main { border-radius: 28px 28px 0 0; }
+    .pass-stub { width: auto; border-left: 0; border-top: 2px dashed var(--ink12); border-radius: 0 0 28px 28px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+    .pass-stub .barcode { width: 100%; height: 34px; }
+    .gates { grid-template-columns: 1fr; }
+    .reelframe { width: 120px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pin { animation: none; } }
 </style>
 </head>
 <body>
@@ -223,6 +312,7 @@
       <a href="#ch-prepare">Prepare</a><span class="sep">–</span>
       <a href="#ch-explore">Explore</a><span class="sep">–</span>
       <a href="#ch-remember">Remember</a>
+      <a class="web" href="https://travelaipro.expo.app/?ref=site-nav">Web beta</a>
       <a class="cta" href="#get">Get the app</a>
     </div>
   </div>
@@ -247,7 +337,7 @@
     <div class="herocopy">
       <h1>Be a pro before you land</h1>
       <p class="lead">The apps locals actually use, how to pay, how to get around, and your first hour after landing. Twelve countries, all offline.</p>
-      <div class="ctas"><a class="btn btn-light" href="#get"><img src="./img/icon.png" alt="">Coming soon to the App Store</a></div>
+      <div class="ctas"><a class="btn btn-light" href="#get"><img src="./img/icon.png" alt="">Coming soon to the App Store</a><a class="btn btn-glass" href="https://travelaipro.expo.app/?ref=site-hero">Try it on the web</a></div>
       <p class="note">Taiwan is free forever. No account needed.</p>
     </div>
 
@@ -330,6 +420,68 @@
   </div>
 </section>
 
+
+<section class="near">
+  <div class="wrap near-grid">
+    <div class="near-copy">
+      <p class="eyebrow">New · Near you</p>
+      <h2>See what's worth it, a few minutes from where you're standing</h2>
+      <p>Open the map and the best places around you appear as photos. The ring around each one shows how locals rate it on Google, so you know before you walk over.</p>
+      <ul class="legend">
+        <li><i style="--c: var(--teal)"></i>4.5★ and up</li>
+        <li><i style="--c: var(--amberLight)"></i>4.0 to 4.4★</li>
+        <li><i style="--c: var(--ink25)"></i>Not enough reviews yet</li>
+      </ul>
+    </div>
+    <div class="mapcard" aria-label="Example: the Near you map in Taipei">
+      <svg class="mapbg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 70 C 90 40, 140 120, 230 95 S 360 20, 470 60 S 590 40, 640 20 L 640 -20 L -20 -20 Z" fill="#D6E3EC"/>
+        <ellipse cx="455" cy="330" rx="95" ry="70" fill="#DCE8D6"/>
+        <ellipse cx="120" cy="250" rx="60" ry="42" fill="#DCE8D6"/>
+        <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+          <path d="M0 180 L600 150" stroke-width="14"/>
+          <path d="M0 380 L600 410" stroke-width="12"/>
+          <path d="M210 0 L240 500" stroke-width="12"/>
+          <path d="M400 0 L380 500" stroke-width="10"/>
+          <path d="M0 290 C 150 270, 300 300, 600 260" stroke-width="7"/>
+          <path d="M90 0 L130 500" stroke-width="6"/><path d="M520 0 L500 500" stroke-width="6"/>
+          <path d="M300 0 L310 500" stroke-width="5"/>
+        </g>
+      </svg>
+      <span class="tag">Example · Taipei</span>
+      <span class="you" style="--x: 50%; --y: 52%"></span>
+      <div class="pin" style="--x: 74%; --y: 32%; --c: var(--teal); --d: .05s"><div class="head"><img src="./img/pin-101.jpg" alt=""></div><span class="label">Taipei 101</span></div>
+      <div class="pin sel" style="--x: 38%; --y: 46%; --c: var(--amberLight); --d: .15s"><div class="head"><img src="./img/pin-raohe.jpg" alt=""></div></div>
+      <div class="pin" style="--x: 18%; --y: 30%; --c: var(--teal); --d: .25s"><div class="head"><img src="./img/pin-longshan.jpg" alt=""></div><span class="label">Longshan Temple</span></div>
+      <div class="pin" style="--x: 60%; --y: 64%; --c: var(--amberLight); --d: .35s"><div class="head"><img src="./img/pin-ximending.jpg" alt=""></div><span class="label">Ximending</span></div>
+      <div class="pin" style="--x: 88%; --y: 58%; --c: var(--teal); --d: .45s"><div class="head"><img src="./img/pin-elephant.jpg" alt=""></div></div>
+      <div class="placecard"><img src="./img/pin-raohe.jpg" alt=""><div><b>Raohe Night Market</b><span>Night market · pepper buns at the gate</span></div><span class="add">Add to trip</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 0">
+  <div class="wrap">
+    <div class="reelcard">
+      <div>
+        <p class="eyebrow">Reel to route</p>
+        <h2>Saw it in a reel? Walk it tomorrow.</h2>
+        <p>Screen-record a travel reel, or paste a TikTok, YouTube or travel-blog link. Every place it mentions is pinned on a map and turned into a route you can follow.</p>
+        <span class="free">Your first three are free.</span>
+      </div>
+      <div class="reelviz" aria-hidden="true">
+        <div class="reelframe"><img src="./img/kyoto.jpg" alt=""><span>Kyoto in one day</span></div>
+        <span class="arrow">→</span>
+        <ol class="stops">
+          <li><b>1</b>Fushimi Inari</li>
+          <li><b>2</b>Nishiki Market</li>
+          <li><b>3</b>Gion at dusk</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top: 24px">
   <div class="wrap">
     <div class="intro"><h2>And the best part…</h2></div>
@@ -340,7 +492,7 @@
         <p>Everything is stored on your phone, which is exactly when you need it: just landed, no SIM, no wifi.</p>
       </div>
       <div class="card photo tall"><img src="./img/queenstown.jpg" alt="" loading="lazy"></div>
-      <div class="card rose">
+      <div class="card taiwan">
         <h3>Taiwan, free forever</h3>
         <p>The deepest guide in the app. No account, no card.</p>
       </div>
@@ -362,7 +514,27 @@
 
 <section class="closing" id="get">
   <h2>Land like a local on your next trip</h2>
-  <a class="btn btn-light" href="./support.html"><img src="./img/icon.png" alt="">Coming soon to the App Store</a>
+  <div class="wrap">
+    <div class="pass">
+      <div class="pass-main">
+        <div class="route">
+          <div><small>From</small><b>Home</b></div>
+          <span class="flight" aria-hidden="true"></span>
+          <div style="text-align: right"><small>To</small><b>Anywhere</b></div>
+        </div>
+        <div class="gates">
+          <a class="gate" href="./support.html"><small>Gate A · iPhone</small><b>App Store</b><span>Coming soon</span></a>
+          <a class="gate now" href="https://travelaipro.expo.app/?ref=site-get"><small>Gate B · any browser</small><b>Web beta</b><span>Boarding now →</span></a>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <small>Passenger</small><b>You</b>
+        <small>Fare</small><b>Taiwan free</b>
+        <span class="barcode" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <p class="web-note">Using an iPhone? Open the web beta in Safari, then tap Share → Add to Home Screen to keep it like an app.</p>
 </section>
 
 <footer>
@@ -403,7 +575,12 @@
       Hoan Kiem Lake by Vyacheslav Argenberg (<a href="https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam,_Hoan_Kiem_Lake.jpg">CC BY 4.0</a>) ·
       Westminster by Colin (<a href="https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunset_-_2014-10-27_17-30.jpg">CC BY-SA 4.0</a>) ·
       Trevi Fountain by Diego Delso (<a href="https://commons.wikimedia.org/wiki/File:Fuente_de_Trevi,_Roma,_Italia,_2022-09-15,_DD_02.jpg">CC BY-SA 4.0</a>) ·
-      Grand Palace by Bjørn Erik Pedersen (<a href="https://commons.wikimedia.org/wiki/File:A_roof_of_a_building_at_the_Grand_Palace,_Bangkok,_sunrise,_2017.jpg">CC BY-SA 4.0</a>).
+      Grand Palace by Bjørn Erik Pedersen (<a href="https://commons.wikimedia.org/wiki/File:A_roof_of_a_building_at_the_Grand_Palace,_Bangkok,_sunrise,_2017.jpg">CC BY-SA 4.0</a>) ·
+      Taipei 101 by Sinsyuan (<a href="https://commons.wikimedia.org/wiki/File:Taipei_101_from_Xiangshan_20250731.jpg">CC BY-SA 4.0</a>) ·
+      Raohe Street Night Market by Fauzty (<a href="https://commons.wikimedia.org/wiki/File:East_Entrance_of_Raohe_Street_Night_Market_20060118_night.jpg">CC BY-SA 4.0</a>) ·
+      Ximending by Volksabstimmung (<a href="https://commons.wikimedia.org/wiki/File:Ximending_rainbow_crossing_201910.jpg">CC BY-SA 2.0</a>) ·
+      Xinyi from Elephant Mountain by Lord Koxinga (<a href="https://commons.wikimedia.org/wiki/File:2010_07_22210_6931_Xinyi_District,_Taipei,_Buildings_in_Taipei,_Taipei_101,_Streets_in_Taipei,_Taiwan.JPG">CC BY-SA 3.0</a>) ·
+      Longshan Temple by Goranq (<a href="https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA.jpg">CC BY-SA 3.0</a>).
     </p>
   </div>
 </footer>
