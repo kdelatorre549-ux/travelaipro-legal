@@ -4,44 +4,128 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Join the crew — Travel AI Pro</title>
-<meta property="og:title" content="Join the crew on Travel AI Pro">
-<meta property="og:description" content="Open the link to see the trip plan and add to it.">
+<meta property="og:title" content="You're invited to a trip plan on Travel AI Pro">
+<meta property="og:description" content="Tap to see the plan, then open it in Travel AI Pro to add to it.">
+<meta property="og:site_name" content="Travel AI Pro">
 <style>
   :root { color-scheme: light dark; }
   body {
-    margin: 0 auto; padding: 72px 20px; max-width: 30rem; text-align: center;
+    margin: 0 auto; padding: 64px 20px; max-width: 30rem; text-align: center;
     font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     color: #212529; background: #f5f6f7;
   }
-  h1 { font-size: 1.8rem; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
+  .flag { font-size: 3rem; line-height: 1; margin: 0 0 1rem; min-height: 3rem; }
+  .eyebrow { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7378; margin: 0 0 0.4rem; }
+  h1 { font-size: 1.8rem; letter-spacing: -0.02em; margin: 0 0 0.4rem; text-wrap: balance; }
   p { color: #3c4348; margin: 0 0 1.4rem; }
+  .meta { color: #6b7378; font-size: 0.95rem; margin: -0.6rem 0 1.8rem; }
   .btn {
     display: block; padding: 16px; border-radius: 999px; text-decoration: none;
     font-weight: 600; background: #212529; color: #fff; margin-bottom: 12px;
   }
   .btn.alt { background: transparent; color: #212529; border: 1px solid #ced4da; }
+  .box { text-align: left; background: #fff; border-radius: 18px; padding: 16px 18px; margin: 18px 0; }
+  .box p { margin: 0; font-size: 0.95rem; }
   .small { font-size: 0.9rem; color: #6b7378; }
-  [hidden] { display: none; }
+  [hidden] { display: none !important; }
   @media (prefers-color-scheme: dark) {
-    body { color: #e9ecef; background: #17191b; } p { color: #b8c0c5; }
+    body { color: #e9ecef; background: #17191b; } p { color: #b8c0c5; } .eyebrow, .meta, .small { color: #8c939b; }
     .btn { background: #e9ecef; color: #17191b; } .btn.alt { color: #e9ecef; border-color: #3c4348; }
+    .box { background: #22262b; }
   }
 </style>
 <body>
-  <h1>You're invited</h1>
-  <p id="lead">Someone wants you in their crew. Open the plan in Travel AI Pro to see it and add to it.</p>
+  <div class="flag" id="flag"></div>
+  <p class="eyebrow" id="eyebrow">Crew invite</p>
+  <h1 id="title">You're invited</h1>
+  <p class="meta" id="meta" hidden></p>
+  <p id="lead">Open the plan in Travel AI Pro to see every stop and add your own.</p>
+
+  <div class="box" id="inapp" hidden>
+    <p><strong>Open this page in Safari first.</strong> The app you are reading this in can't open other apps. Tap <strong>•••</strong> or the share button, then <strong>Open in Safari</strong>, and tap the button again.</p>
+  </div>
+
   <a id="open" class="btn" href="#">Open in Travel AI Pro</a>
-  
-  <p class="small">Don’t have the app yet? Install Travel AI Pro from the App Store, then tap the invite link again.</p>
+
+  <div class="box" id="noapp" hidden>
+    <p>Nothing happened? Travel AI Pro isn't on this phone yet. Install it, sign in, then come back and tap this link again. The invite will still be here.</p>
+  </div>
+  <a id="store" class="btn alt" href="#" hidden>Get Travel AI Pro</a>
+
+  <p id="expired" class="small" hidden>This invite has expired or was reset. Ask for a new link.</p>
   <p id="bad" class="small" hidden>This link looks incomplete. Ask for the invite to be sent again.</p>
   <script>
+    // Filled in by scripts/build-legal.mjs. The key is Supabase's publishable
+    // key, the same one the app ships with; it can only call what the anon role
+    // is granted, which for crews is crew_peek alone.
+    var SUPABASE_URL = 'https://azgyiepzpwyvhpqwlkaf.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_KWEIi623fk4NqlOHhg72Dw_r6k0Ej2k';
+    var STORE_URL = '';
+    var COUNTRIES = {
+      taiwan: ['Taiwan', 'TW'], japan: ['Japan', 'JP'], korea: ['South Korea', 'KR'], hongkong: ['Hong Kong', 'HK'],
+      thailand: ['Thailand', 'TH'], vietnam: ['Vietnam', 'VN'], india: ['India', 'IN'], italy: ['Italy', 'IT'],
+      uk: ['the United Kingdom', 'GB'], portugal: ['Portugal', 'PT'], greece: ['Greece', 'GR'], newzealand: ['New Zealand', 'NZ'],
+      france: ['France', 'FR'], germany: ['Germany', 'DE'], spain: ['Spain', 'ES']
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var flag = function (cc) { return String.fromCodePoint.apply(null, cc.split('').map(function (c) { return 0x1f1e6 + c.charCodeAt(0) - 65; })); };
+
     var t = new URLSearchParams(location.search).get('t') || '';
-    var open = document.getElementById('open');
-    if (/^[A-Za-z0-9_-]{10,64}$/.test(t)) {
-      open.href = 'travelaipro://join/' + encodeURIComponent(t);
-    } else {
+    var open = $('open');
+
+    // WhatsApp, Instagram, Facebook and friends show links in their own browser,
+    // which silently refuses to open another app.
+    if (/Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|TikTok|musical_ly|Snapchat|MicroMessenger|LinkedInApp/i.test(navigator.userAgent || '')) {
+      $('inapp').hidden = false;
+    }
+    if (/^https:\/\//.test(STORE_URL)) {
+      $('store').href = STORE_URL;
+      $('store').hidden = false;
+    }
+
+    if (!/^[A-Za-z0-9_-]{10,64}$/.test(t)) {
       open.hidden = true;
-      document.getElementById('bad').hidden = false;
+      $('bad').hidden = false;
+    } else {
+      open.href = 'travelaipro://join/' + encodeURIComponent(t);
+      // If the app opened, this page went to the background. Still showing a
+      // moment later means the app is not installed, or the link was blocked.
+      open.addEventListener('click', function () {
+        setTimeout(function () {
+          if (document.visibilityState === 'visible') $('noapp').hidden = false;
+        }, 1600);
+      });
+      peek();
+    }
+
+    // What the invite is for, readable before anyone has the app.
+    function peek() {
+      if (!/^https:\/\//.test(SUPABASE_URL) || !SUPABASE_KEY) return;
+      var headers = { 'content-type': 'application/json', apikey: SUPABASE_KEY };
+      if (SUPABASE_KEY.indexOf('eyJ') === 0) headers.authorization = 'Bearer ' + SUPABASE_KEY;
+      fetch(SUPABASE_URL + '/rest/v1/rpc/crew_peek', { method: 'POST', headers: headers, body: JSON.stringify({ p_token: t }) })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rows) {
+          if (!rows) return;
+          var p = Array.isArray(rows) ? rows[0] : rows;
+          if (!p) {
+            $('expired').hidden = false;
+            open.hidden = true;
+            $('lead').hidden = true;
+            return;
+          }
+          var c = COUNTRIES[p.destination_id];
+          if (c) {
+            $('flag').textContent = flag(c[1]);
+            $('eyebrow').textContent = 'A trip plan in ' + c[0];
+          }
+          $('title').textContent = (p.owner_name ? p.owner_name + ' invited you to ' : "You're invited to ") + '“' + p.name + '”';
+          var bits = [];
+          if (p.stops) bits.push(p.stops + (p.stops === 1 ? ' stop' : ' stops'));
+          if (p.members) bits.push(p.members + (p.members === 1 ? ' person' : ' people') + ' in the crew');
+          if (bits.length) { $('meta').textContent = bits.join(' · '); $('meta').hidden = false; }
+        })
+        .catch(function () { /* Offline or blocked: the plain invite still works. */ });
     }
   </script>
 </body>
